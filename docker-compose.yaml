@@ -1,0 +1,17 @@
+services:
+  app:
+    image: directclothing
+    container_name: directclothing-app
+    build:
+      context: .
+      args:
+        JAR_NAME: directclothing-1.0.0
+    ports:
+      - "8080:8080"
+    networks:
+      - directclothing_network
+
+networks:
+  directclothing_network:
+    name: directclothing_network
+    driver: bridge
